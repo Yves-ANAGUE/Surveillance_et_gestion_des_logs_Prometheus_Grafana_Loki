@@ -1,0 +1,1 @@
+{"virtualbox":{"/etc/loki":{"guestpath":"/etc/loki","hostpath":"C:/Users/anagu/Downloads/monitoring-devops/loki","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"C:/Users/anagu/Downloads/monitoring-devops","disabled":false,"__vagrantfile":true}}}

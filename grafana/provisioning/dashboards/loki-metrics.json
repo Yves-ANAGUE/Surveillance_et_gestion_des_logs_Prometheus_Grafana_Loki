@@ -1,0 +1,318 @@
+{
+  "__inputs": [
+    {
+      "name": "",
+      "label": "InfluxDB",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "influxdb",
+      "pluginName": "InfluxDB"
+    }
+  ],
+  "__elements": [],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "8.4.1"
+    },
+    {
+      "type": "datasource",
+      "id": "influxdb",
+      "name": "InfluxDB",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": ""
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "minWidth": 20
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "Active": {
+                        "color": "green",
+                        "index": 0,
+                        "text": "Active"
+                      },
+                      "Not Connected": {
+                        "color": "red",
+                        "index": 1,
+                        "text": "Not Connected"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background-solid"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "8.4.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": ""
+          },
+          "query": "from(bucket: \"Andrews-Bucket\")\r\n  |> range(start: -10m)\r\n  |> filter(fn: (r) => r._measurement == \"google\")\r\n  |> last()\r\n  |> yield()",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": ""
+          },
+          "hide": false,
+          "query": "from(bucket: \"Andrews-Bucket\")\r\n  |> range(start: -10m)\r\n  |> filter(fn: (r) => r._measurement == \"provsecsoda\")\r\n  |> last()\r\n  |> yield()",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": ""
+          },
+          "hide": false,
+          "query": "from(bucket: \"Andrews-Bucket\")\r\n  |> range(start: -10m)\r\n  |> filter(fn: (r) => r._measurement == \"provsecaquatics\")\r\n  |> last()\r\n  |> yield()",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": ""
+          },
+          "hide": false,
+          "query": "from(bucket: \"Andrews-Bucket\")\r\n  |> range(start: -10m)\r\n  |> filter(fn: (r) => r._measurement == \"provsecpankhurst\")\r\n  |> last()\r\n  |> yield()",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": ""
+          },
+          "hide": false,
+          "query": "from(bucket: \"Andrews-Bucket\")\r\n  |> range(start: -10m)\r\n  |> filter(fn: (r) => r._measurement == \"provsecpembroke\")\r\n  |> last()\r\n  |> yield()",
+          "refId": "E"
+        }
+      ],
+      "title": "Panel Summary",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "concatenate",
+          "options": {
+            "frameNameLabel": "frame",
+            "frameNameMode": "drop"
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "id"
+              }
+            ],
+            "fields": {}
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "desc": false,
+                "field": "id"
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "client",
+                "ms",
+                "status",
+                "id",
+                "site"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "client": 1,
+              "id": 0,
+              "ms": 4,
+              "site": 2,
+              "status": 3
+            },
+            "renameByName": {
+              "BA": "Battery Current",
+              "BSOC": "SOC",
+              "BV": "Battery Voltage",
+              "CS": "Charge Status",
+              "CScont": "Charge Status",
+              "DT": "Device Temperature",
+              "LA": "Load Current",
+              "LV": "Load Voltage",
+              "PA": "Panel Current",
+              "PV": "Panel Voltage",
+              "client": "Client",
+              "id": "ID",
+              "ms": "Time",
+              "site": "Site",
+              "status": "Status",
+              "unitid": "Panel"
+            }
+          }
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNull",
+                  "options": {}
+                },
+                "fieldName": "ID"
+              }
+            ],
+            "match": "all",
+            "type": "exclude"
+          }
+        }
+      ],
+      "transparent": true,
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 35,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Client System Uptime",
+  "uid": "BNTd7tLnz",
+  "version": 10,
+  "weekStart": "",
+  "gnetId": 15922
+}

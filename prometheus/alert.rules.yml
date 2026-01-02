@@ -1,0 +1,39 @@
+groups:
+- name: system-alerts
+  rules:
+
+  - alert: HighCPUUsage
+    expr: 100 - avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100 > 70
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "CPU élevé"
+      description: "L'utilisation CPU dépasse 70% sur {{ $labels.instance }}"
+
+  - alert: LowMemory
+    expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) < 0.2
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Mémoire faible"
+      description: "Moins de 20% de mémoire disponible sur {{ $labels.instance }}"
+
+  - alert: DiskSpaceLow
+    expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.15
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Espace disque faible"
+      description: "Moins de 15% d'espace disque disponible sur {{ $labels.instance }}"
+
+  - alert: NodeDown
+    expr: up{job="nodes"} == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Machine indisponible"
+      description: "La machine {{ $labels.instance }} est DOWN"

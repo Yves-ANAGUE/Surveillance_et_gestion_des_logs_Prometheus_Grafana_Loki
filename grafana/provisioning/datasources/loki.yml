@@ -1,0 +1,12 @@
+apiVersion: 1
+
+datasources:
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://192.168.56.13:3100
+    isDefault: false
+    jsonData:
+      derivedFields:
+      - datasourceUid: Loki
+    editable: true
